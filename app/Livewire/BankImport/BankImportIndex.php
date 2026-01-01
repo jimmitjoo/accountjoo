@@ -178,6 +178,15 @@ class BankImportIndex extends Component
         return number_format($amount, 2, ',', ' ');
     }
 
+    public function openWizard(int $index): void
+    {
+        if (!isset($this->transactions[$index])) {
+            return;
+        }
+
+        $this->dispatch('open-voucher-wizard', transaction: $this->transactions[$index]);
+    }
+
     public string $errorMessage = '';
 
     public function bookSelected(): void

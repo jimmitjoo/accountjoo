@@ -141,6 +141,9 @@
                             <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 Matchad faktura
                             </th>
+                            <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                Åtgärd
+                            </th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
@@ -249,6 +252,17 @@
                                         <span class="text-gray-400 text-xs">-</span>
                                     @endif
                                 </td>
+                                <td class="px-4 py-3 text-center">
+                                    <button
+                                        wire:click="openWizard({{ $index }})"
+                                        class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 transition-colors"
+                                    >
+                                        <svg class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                        </svg>
+                                        Bokför
+                                    </button>
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -306,4 +320,7 @@
             </div>
         </div>
     @endif
+
+    {{-- Voucher Wizard Modal --}}
+    @livewire('vouchers.voucher-wizard-modal')
 </div>
