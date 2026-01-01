@@ -1,59 +1,107 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Accountjoo
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Svenskt bokföringssystem byggt med Laravel 12 och Livewire 3. Systemet stödjer dubbel bokföring enligt svensk standard med BAS-kontoplan, fakturering, bankimport och rapportgenerering.
 
-## About Laravel
+## Funktioner
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Dubbel bokföring** - Verifikationer med balanserade debet/kredit-transaktioner
+- **BAS-kontoplan** - Svensk standardkontoplan (1000-8999) med momskoder
+- **Fakturering** - Skapa och hantera kundfakturor med PDF-generering och OCR-nummer
+- **Bankimport** - Importera banktransaktioner och matcha mot fakturor
+- **Momsrapport** - Beräkning av utgående och ingående moms
+- **SIE-stöd** - Import och export av SIE-filer (SIE1, SIE2, SIE4)
+- **Rapporter** - Huvudbok, journal, resultaträkning, balansräkning, årsredovisning
+- **PDF-export** - Alla rapporter kan exporteras som PDF
+- **Dokumenthantering** - Bifoga verifikationer med OCR-textutvinning
+- **Multi-tenant** - Stöd för flera organisationer
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Krav
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2+
+- Composer
+- Node.js & npm
+- SQLite/MySQL/PostgreSQL
+- Tesseract OCR (valfritt, för dokumentigenkänning)
 
-## Learning Laravel
+## Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+```bash
+# Klona repot
+git clone <repo-url>
+cd accountjoo
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# Kör setup-scriptet (installerar beroenden, skapar .env, kör migrations)
+composer setup
 
-## Laravel Sponsors
+# Eller manuellt:
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+npm install
+npm run build
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Utveckling
 
-### Premium Partners
+```bash
+# Starta utvecklingsservrar (Laravel, queue, logs, Vite)
+composer dev
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Detta startar:
+- Laravel utvecklingsserver på http://localhost:8000
+- Queue worker för bakgrundsjobb
+- Pail för loggvisning
+- Vite för hot-reload av frontend
 
-## Contributing
+## Testning
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+# Kör alla tester
+composer test
 
-## Code of Conduct
+# Kör specifik testfil
+php artisan test tests/Feature/Models/VoucherTest.php
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Kör specifikt test
+php artisan test --filter=test_voucher_is_balanced
+```
 
-## Security Vulnerabilities
+## Kontoplan
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Systemet använder svensk BAS-kontoplan:
 
-## License
+| Intervall | Typ |
+|-----------|-----|
+| 1000-1999 | Tillgångar |
+| 2000-2999 | Eget kapital och skulder |
+| 3000-3999 | Intäkter |
+| 4000-8999 | Kostnader |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Momskonton:
+- 2610 - Utgående moms 25%
+- 2620 - Utgående moms 12%
+- 2630 - Utgående moms 6%
+- 2640 - Ingående moms
+
+## SIE-format
+
+Systemet stödjer import och export av SIE-filer:
+
+- **SIE1** - Årssaldon
+- **SIE2** - Periodsaldon
+- **SIE4** - Komplett med verifikationer
+
+## Teknikstack
+
+- **Backend:** Laravel 12, PHP 8.2+
+- **Frontend:** Livewire 3, Volt, Tailwind CSS
+- **Databas:** SQLite (dev), MySQL/PostgreSQL (prod)
+- **PDF:** DomPDF
+- **OCR:** Tesseract (valfritt)
+- **Testning:** Pest PHP
+
+## Licens
+
+MIT
